@@ -1,0 +1,41 @@
+extends layout
+
+block content
+    div(class="grid grid-cols-1 lg:grid-cols-3 gap-12")
+        // Left Column: Main Content
+        div(class="lg:col-span-2 space-y-12")
+            section(class="bg-white p-8 rounded-lg shadow-sm border border-gray-100")
+                h2(class="text-3xl font-bold mb-4 text-gray-900") Welcome to #{journal.name}
+                p(class="text-lg text-gray-600 leading-relaxed") #{journal.description || 'No description available for this journal.'}
+            
+            section(class="space-y-6")
+                h3(class="text-xl font-bold border-b pb-2 text-gray-800") Recent Publications
+                div(class="space-y-4")
+                    // Dummy Article
+                    div(class="bg-white p-6 rounded-lg shadow-sm border-l-4 border-indigo-500 hover:shadow-md transition-shadow cursor-pointer")
+                        span(class="text-xs text-gray-400") Vol 1. No 1 (2026)
+                        h4(class="text-lg font-semibold mt-1 hover:text-indigo-600 transition-colors") Advances in Modern Academic Research Systems
+                        p(class="text-sm text-gray-500 mt-2") Authors: John Doe, Jane Smith
+                        div(class="mt-4 flex space-x-2")
+                            span(class="px-2 py-1 bg-gray-100 text-[10px] font-bold uppercase rounded text-gray-500") PDF
+                            span(class="px-2 py-1 bg-gray-100 text-[10px] font-bold uppercase rounded text-gray-500") HTML
+
+        // Right Column: Sidebar
+        aside(class="space-y-8")
+            section(class="bg-indigo-50 p-6 rounded-lg border border-indigo-100")
+                h3(class="text-lg font-bold text-indigo-900 mb-4") Call for Papers
+                p(class="text-sm text-indigo-700 leading-relaxed") We are currently accepting submissions for our upcoming inaugural issue. Join our community of researchers!
+                button(class="mt-4 w-full py-2 bg-indigo-600 text-white rounded-md font-semibold hover:bg-indigo-700 transition-colors shadow-sm") Submit Your Article
+
+            section(class="bg-white p-6 rounded-lg shadow-sm border")
+                h3(class="text-lg font-bold text-gray-800 mb-4") Editorial Board
+                if journal.editorialBoard && journal.editorialBoard.length
+                    ul(class="space-y-4")
+                        each person in journal.editorialBoard
+                            li(class="flex flex-col")
+                                span(class="font-semibold text-gray-900") #{person.name}
+                                span(class="text-xs text-gray-500") #{person.role}
+                                if person.affiliation
+                                    span(class="text-[10px] text-gray-400 italic") #{person.affiliation}
+                else
+                    p(class="text-sm text-gray-400 italic") No editorial board members listed yet.

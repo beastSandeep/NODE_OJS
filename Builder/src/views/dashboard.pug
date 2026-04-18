@@ -1,0 +1,151 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title Journal Factory | Advanced Builder
+        link(rel="stylesheet", href="/css/style.css")
+        script(defer, src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js")
+    body(class="bg-gray-50 min-h-screen font-sans text-gray-900")
+        div(class="flex min-h-screen" x-data="{ tab: 'general', journalName: '', themeColor: '#2c3e50', editorialBoard: [] }")
+            // Sidebar
+            aside(class="w-64 bg-slate-900 text-white flex flex-col fixed h-full shadow-xl")
+                div(class="p-6")
+                    h1(class="text-xl font-bold tracking-tight") Journal Factory
+                    p(class="text-xs text-slate-400 mt-1") Advanced Publication Builder
+                
+                nav(class="flex-1 px-4 py-4 space-y-2")
+                    button(@click="tab = 'general'" :class="tab === 'general' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'" class="w-full flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200")
+                        svg(class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                            path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z")
+                        | General Info
+                    
+                    button(@click="tab = 'editorial'" :class="tab === 'editorial' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'" class="w-full flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200")
+                        svg(class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                            path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z")
+                        | Editorial Board
+                    
+                    button(@click="tab = 'theme'" :class="tab === 'theme' ? 'bg-indigo-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'" class="w-full flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200")
+                        svg(class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                            path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.172-1.172a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z")
+                        | Appearance
+                    
+                    button(@click="tab = 'export'" :class="tab === 'export' ? 'bg-green-600 text-white font-bold' : 'text-slate-300 hover:bg-green-700 hover:text-white'" class="w-full flex items-center px-4 py-3 text-sm font-medium rounded-lg transition-all duration-200 mt-auto shadow-sm")
+                        svg(class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                            path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4")
+                        | Build & Export
+                
+                div(class="p-4 mt-auto")
+                    div(class="bg-slate-800 rounded-lg p-3")
+                        p(class="text-xs text-slate-500 uppercase font-bold") Preview
+                        h3(class="text-sm font-bold truncate mt-1" :style="`color: ${themeColor}`" x-text="journalName || 'My Journal'")
+
+            // Main Content
+            main(class="flex-1 ml-64 p-10")
+                form(action="/generate", method="POST")
+                    // Hidden field for Editorial Board JSON
+                    input(type="hidden", name="editorialBoardJSON", :value="JSON.stringify(editorialBoard)")
+
+                    // General Info Section
+                    section(x-show="tab === 'general'" x-transition)
+                        div(class="max-w-2xl")
+                            header(class="mb-8")
+                                h2(class="text-3xl font-extrabold text-gray-900") General Information
+                                p(class="text-gray-500 mt-2") Basic identifiers and metadata for your publication.
+                            
+                            div(class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 space-y-6")
+                                div
+                                    label(class="block text-sm font-semibold text-gray-700 mb-2") Journal Full Name
+                                    input(type="text", name="name", x-model="journalName", required, class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all", placeholder="e.g. International Journal of Advanced Research")
+                                
+                                div
+                                    label(class="block text-sm font-semibold text-gray-700 mb-2") ISSN (Online)
+                                    input(type="text", name="issn", class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all", placeholder="e.g. 2345-6789")
+                                
+                                div
+                                    label(class="block text-sm font-semibold text-gray-700 mb-2") Journal Description
+                                    textarea(name="description", rows="5", class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all", placeholder="Describe the aim and scope of your journal...")
+
+                    // Editorial Board Section
+                    section(x-show="tab === 'editorial'" x-transition)
+                        div(class="max-w-4xl")
+                            header(class="mb-8 flex justify-between items-end")
+                                div
+                                    h2(class="text-3xl font-extrabold text-gray-900") Editorial Board
+                                    p(class="text-gray-500 mt-2") Manage your team of editors and reviewers.
+                                button(type="button", @click="editorialBoard.push({ name: '', role: '', affiliation: '' })", class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition flex items-center shadow-sm")
+                                    svg(class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                                        path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6")
+                                    | Add Member
+
+                            div(class="space-y-4")
+                                template(x-for="(member, index) in editorialBoard" :key="index")
+                                    div(class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 flex items-start space-x-4 animate-fadeIn")
+                                        div(class="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4")
+                                            div
+                                                label(class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1") Name
+                                                input(type="text", x-model="member.name", class="w-full px-3 py-2 rounded border border-gray-200 text-sm outline-none focus:border-indigo-500")
+                                            div
+                                                label(class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1") Role
+                                                input(type="text", x-model="member.role", placeholder="e.g. Chief Editor", class="w-full px-3 py-2 rounded border border-gray-200 text-sm outline-none focus:border-indigo-500")
+                                            div
+                                                label(class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1") Affiliation
+                                                input(type="text", x-model="member.affiliation", placeholder="e.g. MIT University", class="w-full px-3 py-2 rounded border border-gray-200 text-sm outline-none focus:border-indigo-500")
+                                        button(type="button", @click="editorialBoard.splice(index, 1)", class="mt-6 text-red-400 hover:text-red-600 transition")
+                                            svg(class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                                                path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16")
+
+                                div(x-show="editorialBoard.length === 0" class="text-center py-20 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200")
+                                    p(class="text-gray-400") No board members added yet. Click 'Add Member' to start.
+
+                    // Appearance Section
+                    section(x-show="tab === 'theme'" x-transition)
+                        div(class="max-w-2xl")
+                            header(class="mb-8")
+                                h2(class="text-3xl font-extrabold text-gray-900") Appearance
+                                p(class="text-gray-500 mt-2") Customize the visual style of your journal.
+                            
+                            div(class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 space-y-8")
+                                div
+                                    label(class="block text-sm font-semibold text-gray-700 mb-3") Primary Theme Color
+                                    div(class="flex items-center space-x-6")
+                                        input(type="color", name="color", x-model="themeColor", class="h-16 w-32 rounded cursor-pointer border-none p-1 bg-gray-100")
+                                        div
+                                            p(class="text-sm text-gray-500") This color will be used for headers, buttons, and accents.
+                                            p(class="font-mono text-sm mt-1 uppercase" x-text="themeColor")
+                                
+                                div
+                                    label(class="block text-sm font-semibold text-gray-700 mb-3") Choose Template
+                                    div(class="grid grid-cols-2 gap-4")
+                                        label(class="relative cursor-pointer")
+                                            input(type="radio", name="theme", value="ThemeA", checked, class="peer sr-only")
+                                            div(class="p-4 border-2 rounded-xl peer-checked:border-indigo-600 peer-checked:bg-indigo-50 transition")
+                                                h4(class="font-bold") Theme A
+                                                p(class="text-xs text-gray-500") Modern & Professional
+                                        label(class="relative cursor-pointer opacity-50")
+                                            input(type="radio", name="theme", value="ThemeB", disabled, class="peer sr-only")
+                                            div(class="p-4 border-2 rounded-xl border-gray-200 transition")
+                                                h4(class="font-bold") Theme B
+                                                p(class="text-xs text-gray-500") Classic Academic (Coming Soon)
+
+                    // Export Section
+                    section(x-show="tab === 'export'" x-transition)
+                        div(class="max-w-2xl text-center py-12")
+                            div(class="mx-auto w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-8")
+                                svg(class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                                    path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z")
+                            
+                            h2(class="text-3xl font-extrabold text-gray-900") Ready to Build?
+                            p(class="text-gray-500 mt-4 text-lg") Review your configuration. Once you click build, we will generate a fully standalone Express project for #[span(class="font-bold text-gray-900" x-text="journalName || 'your journal'")] with its own MongoDB and Tailwind setup.
+                            
+                            div(class="mt-10 p-6 bg-white rounded-xl shadow-sm border border-gray-200 text-left")
+                                h4(class="text-xs font-bold text-gray-400 uppercase mb-4") Summary
+                                div(class="space-y-2 text-sm")
+                                    p #[span(class="text-gray-400") Name:] #[span(x-text="journalName || 'Not Set'")]
+                                    p #[span(class="text-gray-400") Theme:] Modern Professional
+                                    p #[span(class="text-gray-400") Board Members:] #[span(x-text="editorialBoard.length")]
+                            
+                            button(type="submit", class="mt-10 w-full py-4 bg-green-600 text-white rounded-xl font-bold text-xl hover:bg-green-700 transition shadow-lg flex items-center justify-center")
+                                svg(class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24")
+                                    path(stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z")
+                                | Build & Export Project

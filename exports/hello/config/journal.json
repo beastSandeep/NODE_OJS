@@ -1,0 +1,16 @@
+{
+  "name": "hello",
+  "description": "asdfassdf",
+  "issn": "1231231",
+  "themeColor": "#2089cb",
+  "editorialBoard": [
+    {
+      "name": "Dr. John Doe",
+      "role": "Chief Editor"
+    },
+    {
+      "name": "Prof. Jane Smith",
+      "role": "Managing Editor"
+    }
+  ]
+}
